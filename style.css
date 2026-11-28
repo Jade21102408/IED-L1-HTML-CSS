@@ -1,0 +1,46 @@
+/* *******************************************************
+Nom......... : style.css
+Rôle ....... : Feuille de style pour la mise en forme de la page web index2.html sur l'équitation. 
+Auteur ..... : Jade Colombo
+Version .... : V2.0 du 28/11/2026
+Licence .... : Réalisé dans le cadre du cours HTML & CSS
+Compilation : Aucune (Feuille de style CSS)
+Usage       : Ce fichier doit être lié à une page HTML via la balise <link> 
+******************************************************* */
+
+.licol{clear:both;}
+/*Paramètre pour que l'image soit juste en dessous du texte*/
+
+.filet{margin-bottom:80px;}
+/*Ce paramètre sert à mettre un espace après la classe "filet"*/
+
+#acc{list-style-type:none;
+margin:0;
+padding: 0;
+width:200px;
+background-color:pink;}
+/* Ce bloc de code sert à enlever les points de liste et à mettre un fond rose à ma barre de navigation*/
+
+#acc li a {display:block; color:black; padding: 8px 18px; text-decoration: none;}
+/* Ici nous travaillons toujours sur la barre de navigation, le display:block nous permet de transformer le lien en bloc (en bouton), le lien sera de couleur noire eta aura de l'espace autour de lui grace au padding*/
+
+#acc li a:hover {background-color: #555555; color:white;}
+/*Cette commande sert à ce que lorsque l'on passe la souris sur le bloc du lien, son fond devienne gris foncé et la couleur du lien blanche*/
+
+.lien {clear:both;}
+/*permet au lien de se mettre en dessous des éléments flottants et pas à côté*/
+
+.lettrine {float:left; font-size:3em; line-height:1; margin-right:1px; font-weight:bold; color:darksalmon}
+/*J'ai utilisé cette classe pour créer une lettrine à la première lettre de chaque partie de la page web*/
+
+.list {background-color:pink; clear:both; margin-top:80px;}
+/* J'ai crée un fond rose derrière le tableau récapitulatif des différences entre le licol et le filet, j'ai fait en sorte qu'il soit placé en dessous des éléments flottants et j'ai inséré un espace de 80 pixel au dessus de lui*/
+
+h1{text-align:center; font-family:fantasy; margin-bottom:60px; text-decoration-line: underline;}
+/* J'ai aligné le grand titre au centre, et j'en ai modifié la police tout en ajoutant un soulignement et en mettant un espace de 60 pixel en dessous pour aérer le texte*/
+
+h2 {text-align:center; text-decoration-line: underline; margin-top:60px;}
+/* J'ai aligné au centre les titres de sous-parties et les ai soulignés. J'ai ensuite ajouté un espace au dessus*/
+
+
+
