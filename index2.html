@@ -1,0 +1,158 @@
+<!-- *******************************************************
+
+Nom......... : index2.html
+Rôle ....... : Page web "stylée" destinée aux débutants en équitation
+expliquant la différence entre un licol et un filet avec liasion au fichier CSS.
+Auteur ..... : Jade Colombo
+Version .... : V2.0 du 23/11/2026
+Licence .... : Réalisé dans le cadre du cours HTML & CSS
+Compilation : Aucune (Langage de balisage HTML)
+Usage       : À ouvrir directement dans un navigateur web -->
+
+<!DOCTYPE html>
+<html lang="fr">
+<!--Cette ligne de code sert a définir la langue principale de mon contenu en Français et à débuter mon contenu html-->
+<head>
+<meta charset="UTF-8">
+<!--Cette ligne de code sert à indiquer au navigateur quel encodage de caractères nous utilisons afin qu'il interprète correctement notre code-->
+<title>La différence entre un filet et un licol en équitation</title>
+<meta name="description" content="Base débutants équitation">
+<meta name="keywords" content="filet,équitation,licol,débutant,cheval,chevaux">
+<!--Ces deux dernières lignes de code meta servent à améliorer le référencement SEO de ma page WEB-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "La différence entre un filet et un licol en équitation",
+  "description": "Explication pour les débutants en équitation sur la différence entre un licol et un filet.",
+  "author": {
+    "@type": "Person",
+    "name": "Jade Colombo"
+  }
+}
+</script>
+<!-- "@context": "https://schema.org" dit au moteur de recherche(Google) que je vais écrire ma page en utilisant le vocabulaire officiel de schema.org qui est un dictionnaire pour les moteurs de recherche-->
+<!--Ci-dessus on trouve la qualité de l'auteur de cette page, ici une personne physique, ainsi que mon prénom et mon nom-->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Lien vers la bibliothèque Bootstrap -->
+    
+<link rel="stylesheet" href="style.css">
+<!-- Lien vers la feuille de style -->
+
+</head>
+
+<body>
+    
+<!-- Tous les "img-fluid" du code sont une fonctionnalité de Bootstrap pour dire aux images et vidéos de s'adapter à la taille de l'écran -->
+<div class="container">
+<!-- La class container est une fonctionnalité de Bootstrap qui permet de  centrer mon "div" au milieu de l'écran, de créer des marges pour que le texte ne  colle pas aux bords de l'écran etc-->
+<nav>
+  <ul id="acc">
+    <li><a href="index.html">Page d'accueil sans CSS</a></li> 
+     <li><a href="avis.php">Laissez un avis</a></li>
+    <li><a href="index2.html">Page avec CSS</a></li>
+    <li><a href="index3.html">Page avec JS/DOM</a></li>
+  </ul>
+</nav>
+
+<h1> La différence entre un filet et un licol en équitation </h1>
+    
+    <p><span class="lettrine">J</span>'ai décidé d'écrire cette page sur ce thème pour tous les débutants en équitation qui se posent des questions basiques comme celle-ci:
+Quelle est la différence entre un filet et un licol et à quoi servent-ils ?</p>
+
+<h2> Le licol </h2>
+
+<p> <span class="lettrine">U</span>n licol est une pièce de harnachement indispensable en équitation. Il sert à attraper,manipuler,diriger le cheval en main. </p>
+
+<!-- Application de ta classe licol -->
+<img src="licol.jpg" alt="image d'un licol" width="100" class="licol img-fluid">
+<!-- J'ai inséré l'image en précisant une taille en pixel car si j'affichais l'original elle était trop grande-->
+
+<p> Un licol est composé de différentes parties</p>
+<ul>
+<li> dessus de tête </li>
+<li> montants </li>
+<li> muserolle </li>
+<li> boucle </li>
+<li> mousqueton </li>
+<li> sous-gorge </li>
+<li> alliance </li>
+<li> anneau d'attache </li>
+</ul>
+<!--J'ai ajouté une liste désordonnée car elle était préférable-->
+
+<img src="licolpt.jpg" alt="image des parties du licol" width="200" class="img-fluid">
+<p> Il existe différents types de licols, mais qui doivent tous être reliés à une longe afin de pouvoir manipuler le cheval.</p>
+<img src="longe.jpg" alt="image d'une longe" width="100" class="img-fluid">
+
+<p> Vous trouverez via ce lien une vidéo explicative qui vous montrera comment approcher un cheval et lui mettre son licol. </p> 
+
+<a href="https://youtu.be/nBDHwqahqCE?si=HtHRwkpAJ9cIxSmr" class="lien"> Voir comment mettre un licol à un cheval</a>
+<!-- Application de la classe lien -->
+
+<h2> Le filet </h2>
+
+<p> <span class="lettrine">L</span>e filet est un ensemble de lanières qui servent à maintenir le mors en place dans la bouche du cheval afin de le conduire lorsqu'on le
+monte.</p>
+
+<img src="filet2.jpg" alt="image d'un filet" width="100" class="img-fluid">
+<p> Les rênes sont accrochées au filet et ce sont elles qui font l'action de direction sur le mors </p>
+<img src="renes.jpg" alt="photo de rênes" width="100" class="img-fluid">
+
+<p> Voici les différentes parties du filet:</p>
+<ul>
+<li> tétière </li>
+<li> frontal </li>
+<li> montants du filet </li>
+<li> muserolle </li>
+<li> montants de la muserolle </li>
+<li> rênes </li>
+<li> mors </li>
+</ul>
+
+
+<img src="filetpt.jpg" alt="image des parties du filet" width="200" class="filet img-fluid">
+<!-- Application de la classe filet -->
+
+<p> Vous trouverez via ce lien une vidéo explicative qui vous montrera comment mettre et enlever un filet à un cheval </p>
+
+<a href="https://youtu.be/2-uiECVaFy8?si=vIpiOxqxGZsDlN4M" class="lien"> Mettre et enlever un filet </a>
+<!-- Application de la classe lien -->
+
+
+<h2> Résumé des différences entre le licol et le filet </h2>
+
+<div class="table-responsive list">
+  <table class="table table-striped table-hover">
+<!-- Application de la classe list sur le tableau -->
+<!--les éléments de Bootstrap comme table-responsive, table-striped et table-hover permettent de garder une taille normale pour le tableau, mettre une ligne sur deux en gris clair pour faciliter la lecture du tableau et illumine la ligne que le visiteur du site pointe-->
+<tr>
+<th> Element </th>
+<th> moment d'utilisation </th>
+<th> Utilité </th>
+</tr>
+<tr>
+<td> licol </td>
+<td> à pied </td>
+<td> attraper, diriger, maintenir le cheval </td>
+</tr>
+<tr>
+<td> filet </td>
+<td> à cheval </td>
+<td> maintenir le mors dans la bouche du cheval afin de le diriger </td>
+</tr>
+</table>
+    </div>
+
+
+<h2> Une petite vidéo d'explication de ma part</h2>
+<video width="640" controls class="img-fluid">
+<source src="video.mp4" type="video/mp4">
+  Si vous ne voyez pas la vidéo, votre appareil ne supporte peut-être pas ce format.
+</video>
+
+    </div>
+</body>
+</html>
+
