@@ -1,0 +1,207 @@
+<!-- *******************************************************
+Nom......... : index4.html
+Rôle ....... : Page web responsive qui intègre un script JavaScript utilisant l'API Fetch
+pour récupérer les données OpenData du Ministère des Sports
+et générer dynamiquement un tableau des licenciés de la FFE.
+Auteur ..... : Jade Colombo
+Version .... : V2.0 du 07/12/2026
+Licence .... : Réalisé dans le cadre du cours HTML & CSS
+Compilation : Aucune 
+Usage       : À ouvrir directement dans un navigateur web
+*******************************************************-->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>La différence entre un filet et un licol en équitation</title>
+<meta name="description" content="Base débutants équitation">
+<meta name="keywords" content="filet,équitation,licol,débutant,cheval,chevaux">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "La différence entre un filet et un licol en équitation",
+  "description": "Explication pour les débutants en équitation sur la différence entre un licol et un filet.",
+  "author": {
+    "@type": "Person",
+    "name": "Jade Colombo"
+  }
+}
+</script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    
+<div class="container">
+<nav>
+  <ul id="acc">
+    <li><a href="index.html">Page d'accueil sans CSS</a></li>
+    <li><a href="avis.php">Laissez un avis</a></li>
+    <li><a href="index2.html">Page avec CSS</a></li>
+    <li><a href="index3.html">Page avec JS/DOM</a></li>
+     
+  </ul>
+</nav>
+
+<h1> La différence entre un filet et un licol en équitation </h1>
+    
+    <p><span class="lettrine">J</span>'ai décidé d'écrire cette page sur ce thème pour tous les débutants en équitation qui se posent des questions basiques comme celle-ci:
+Quelle est la différence entre un filet et un licol et à quoi servent-ils ?</p>
+
+<h2> Le licol </h2>
+
+<p> <span class="lettrine">U</span>n licol est une pièce de harnachement indispensable en équitation. Il sert à attraper,manipuler,diriger le cheval en main. </p>
+
+<img src="licol.jpg" alt="image d'un licol" width="100" class="licol img-fluid">
+<p> Un licol est composé de différentes parties</p>
+<ul>
+<li> dessus de tête </li>
+<li> montants </li>
+<li> muserolle </li>
+<li> boucle </li>
+<li> mousqueton </li>
+<li> sous-gorge </li>
+<li> alliance </li>
+<li> anneau d'attache </li>
+</ul>
+<img src="licolpt.jpg" alt="image des parties du licol" width="200" class="img-fluid">
+<p> Il existe différents types de licols, mais qui doivent tous être reliés à une longe afin de pouvoir manipuler le cheval.</p>
+<img src="longe.jpg" alt="image d'une longe" width="100" class="img-fluid">
+
+<p> Vous trouverez via ce lien une vidéo explicative qui vous montrera comment approcher un cheval et lui mettre son licol. </p> 
+
+<a href="https://youtu.be/nBDHwqahqCE?si=HtHRwkpAJ9cIxSmr" class="lien"> Voir comment mettre un licol à un cheval</a>
+<h2> Le filet </h2>
+
+<p> <span class="lettrine">L</span>e filet est un ensemble de lanières qui servent à maintenir le mors en place dans la bouche du cheval afin de le conduire lorsqu'on le
+monte.</p>
+
+<img src="filet2.jpg" alt="image d'un filet" width="100" class="img-fluid">
+<p> Les rênes sont accrochées au filet et ce sont elles qui font l'action de direction sur le mors </p>
+<img src="renes.jpg" alt="photo de rênes" width="100" class="img-fluid">
+
+<p> Voici les différentes parties du filet:</p>
+<ul>
+<li> tétière </li>
+<li> frontal </li>
+<li> montants du filet </li>
+<li> muserolle </li>
+<li> montants de la muserolle </li>
+<li> rênes </li>
+<li> mors </li>
+</ul>
+
+
+<img src="filetpt.jpg" alt="image des parties du filet" width="200" class="filet img-fluid">
+<p> Vous trouverez via ce lien une vidéo explicative qui vous montrera comment mettre et enlever un filet à un cheval </p>
+
+<a href="https://youtu.be/2-uiECVaFy8?si=vIpiOxqxGZsDlN4M" class="lien"> Mettre et enlever un filet </a>
+<h2> Résumé des différences entre le licol et le filet </h2>
+
+<div class="table-responsive list">
+<table id="tableauJS" class="table table-striped table-hover">
+<tr>
+<th> Element </th>
+<th> moment d'utilisation </th>
+<th> Utilité </th>
+</tr>
+<tr>
+<td> licol </td>
+<td> à pied </td>
+<td> attraper, diriger, maintenir le cheval </td>
+</tr>
+<tr>
+<td> filet </td>
+<td> à cheval </td>
+<td> maintenir le mors dans la bouche du cheval afin de le diriger </td>
+</tr>
+</table>
+    </div>
+
+
+<h2> Une petite vidéo d'explication de ma part</h2>
+<video width="640" controls class="img-fluid">
+<source src="video.mp4" type="video/mp4">
+  Si vous ne voyez pas la vidéo, votre appareil ne supporte peut-être pas ce format.
+</video>
+
+    </div>
+
+ 
+<div id="zone-opendata" class="table-responsive list"></div>
+ 
+<p id="statut">Chargement des données...</p>
+ 
+<p id="erreur" style="color:red; display:none;">Impossible de charger les données demandées.</p>
+ 
+</div>
+ 
+<script>
+ 
+    // URL de l'API publique du Ministère des Sports, filtrée sur la Fédération Française d'Équitation
+    var urlAPI = "https://data.sports.gouv.fr/api/explore/v2.1/catalog/datasets/lics_histo/records"
+               + "?where=federation%3D%22F%C3%A9d%C3%A9ration%20Fran%C3%A7aise%20d%27%C3%89quitation%22"
+               + "&select=federation%2Cannee%2Clics"
+               + "&order_by=annee%20ASC"
+               + "&limit=25";
+ 
+    // fetch() envoie une requête HTTP vers l'URL sans recharger la page comme vu dans le cours
+    fetch(urlAPI)
+ 
+        // on reçoit la réponse HTTP et on vérifie qu'elle est correcte
+        .then(function(response) {
+            if (!response.ok) { throw new Error("Erreur HTTP : " + response.status); }
+            return response.json(); // convertit la réponse texte en objet JavaScript utilisable
+        })
+ 
+        // on reçoit l'objet JSON et on construit le tableau 
+        .then(function(data) {
+ 
+            var resultats = data.results; // le tableau renvoyé par l'API
+ 
+            document.getElementById("statut").style.display = "none"; // on masque le message de chargement 
+ 
+            var zone = document.getElementById("zone-opendata"); // on cible le div vide du HTML pour y insérer le tableau 
+ 
+            var tableau = document.createElement("table"); // on crée un élément <table> 
+            tableau.setAttribute("class", "table table-striped table-hover");
+ 
+            // ligne d'en-tête
+            var entete = document.createElement("tr");
+            var th1 = document.createElement("th"); th1.innerHTML = "Année";
+            var th2 = document.createElement("th"); th2.innerHTML = "Fédération";
+            var th3 = document.createElement("th"); th3.innerHTML = "Nombre de licenciés";
+            entete.appendChild(th1); // appendChild insère un élément dans un autre
+            entete.appendChild(th2);
+            entete.appendChild(th3);
+            tableau.appendChild(entete);
+ 
+            // boucle for pour créer une ligne par enregistrement 
+            for (var i = 0; i < resultats.length; i++) {
+                var ligne = document.createElement("tr");
+                var td1 = document.createElement("td"); td1.innerHTML = resultats[i]["annee"].substring(0,4); // accès à la clef JSON, substring(0,4) extrait juste l'année ex: "2002-01-01" → "2002"
+                var td2 = document.createElement("td"); td2.innerHTML = resultats[i]["federation"];
+                var td3 = document.createElement("td"); td3.innerHTML = resultats[i]["lics"].toLocaleString("fr-FR"); // formate le nombre : 697738 = "697 738"
+                ligne.appendChild(td1);
+                ligne.appendChild(td2);
+                ligne.appendChild(td3);
+                tableau.appendChild(ligne);
+            }
+ 
+            zone.appendChild(tableau); // on insère le tableau terminé dans la page (cours 6.5.4)
+ 
+        }) 
+ 
+        // .catch() : si fetch() échoue on affiche l'erreur
+        .catch(function(erreur) {
+            console.error("Erreur fetch() :", erreur);
+            document.getElementById("statut").style.display = "none";
+            document.getElementById("erreur").style.display = "block"; 
+        });
+ 
+</script>
+</body>
+</html>
